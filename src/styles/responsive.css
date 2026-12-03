@@ -8,3 +8,11 @@
 }
 
 @media (max-width: 800px) { .viz { grid-template-columns: 1fr; } }
+
+@media (max-width: 600px) {
+  .team-directory { align-items: stretch; flex-direction: column; }
+  .team-directory-button { justify-content: center; }
+  .team-dialog { width: calc(100vw - 1rem); max-height: calc(100vh - 1rem); }
+  .team-dialog-body { max-height: calc(100vh - 1rem); }
+  .team-dialog-members { grid-template-columns: 1fr; }
+}

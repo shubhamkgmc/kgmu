@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { PdfExportProvider } from "./context/PdfExportContext";
 import { PdfDialog } from "./components/pdf/PdfDialog";
 import { Header } from "./components/layout/Header";
@@ -12,9 +13,11 @@ import { TeachingSection } from "./components/sections/TeachingSection";
 import { TeamSection } from "./components/sections/TeamSection";
 
 export default function App() {
+  const [teamDialogOpen, setTeamDialogOpen] = useState(false);
+
   return (
     <PdfExportProvider>
-      <Header />
+      <Header onTeamClick={() => setTeamDialogOpen(true)} />
       <LogoBar />
       <main>
         <Hero />
@@ -23,7 +26,7 @@ export default function App() {
         <SitesSection />
         <DigitalServicesSection />
         <TeachingSection />
-        <TeamSection />
+        <TeamSection dialogOpen={teamDialogOpen} onDialogOpenChange={setTeamDialogOpen} />
       </main>
       <Footer />
       <PdfDialog />
